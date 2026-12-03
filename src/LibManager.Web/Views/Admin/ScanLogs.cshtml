@@ -1,0 +1,28 @@
+@*
+    Người thực hiện: Bùi Văn Long – MSSV 2410900047
+    Công việc: W6-06/W6-07 – đo hiệu năng, nhật ký quét, công cụ giả lập quét (tuần 6, nhánh feature/long-hieu-nang)
+    Đề tài DT10 LibManager – Nhóm 07 – K24CNT1
+*@
+@model List<ScanLog>
+@{
+    ViewData["Title"] = "Nhật ký quét";
+    var durations = Model.Select(m => m.DurationMs).OrderBy(x => x).ToList();
+    int P(double q) => durations.Count == 0 ? 0 : durations[Math.Min(durations.Count - 1, (int)Math.Ceiling(q * durations.Count) - 1)];
+}
+<div class="page-title"><div><h1>Nhật ký quét</h1><div class="sub">300 lượt quét gần nhất (FR-7.5) · thời gian xử lý phía máy chủ.</div></div></div>
+<div class="row g-3 mb-3">
+    <div class="col-md-3"><div class="card stat"><div class="num">@Model.Count</div><div class="lbl">Lượt quét</div></div></div>
+    <div class="col-md-3"><div class="card stat"><div class="num">@P(0.5) ms</div><div class="lbl">p50</div></div></div>
+    <div class="col-md-3"><div class="card stat"><div class="num @(P(0.95) > 300 ? "text-danger" : "text-success")">@P(0.95) ms</div><div class="lbl">p95 (mục tiêu &lt; 300 ms)</div></div></div>
+    <div class="col-md-3"><div class="card stat"><div class="num">@Model.Count(m => m.Result is "NOT_FOUND" or "BAD_CHECK_DIGIT" or "INVALID_CODE" or "COPY_NOT_FOUND")</div><div class="lbl">Mã lỗi / không tìm thấy</div></div></div>
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-sm align-middle mb-0">
+    <thead><tr><th>Thời điểm</th><th>Mã</th><th>Loại</th><th>Kết quả</th><th class="text-end">Thời gian xử lý</th><th>Nơi quét</th></tr></thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr><td class="small">@s.ScannedAt.ToString("dd/MM HH:mm:ss")</td><td class="mono">@s.Code</td><td>@s.CodeType</td><td>@s.Result</td><td class="text-end">@s.DurationMs ms</td><td class="small">@s.Workstation</td></tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="6" class="text-center text-muted py-3">Chưa có lượt quét.</td></tr> }
+    </tbody>
+</table></div></div>
