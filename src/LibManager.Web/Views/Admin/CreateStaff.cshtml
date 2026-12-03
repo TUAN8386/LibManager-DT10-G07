@@ -1,0 +1,22 @@
+@*
+    Người thực hiện: Nguyễn Mạnh Tùng – MSSV 2410900086
+    Công việc: W6-02/W6-04 – email nhắc hạn, quản trị người dùng (tuần 6, nhánh feature/tung-email-admin)
+    Đề tài DT10 LibManager – Nhóm 07 – K24CNT1
+*@
+@model CreateStaffVm
+@{ ViewData["Title"] = "Tạo tài khoản nhân viên"; }
+<div class="row justify-content-center"><div class="col-lg-6">
+<form asp-action="CreateStaff" method="post" class="card" novalidate>
+    <div class="card-header">Tạo tài khoản nhân viên</div>
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+        <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="Role" class="form-label"></label>
+            <select asp-for="Role" class="form-select"><option value="Librarian">Thủ thư</option><option value="Admin">Quản trị viên</option></select></div>
+        <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" /><span asp-validation-for="Password" class="text-danger small"></span></div>
+    </div>
+    <div class="card-footer bg-white"><button class="btn btn-primary">Tạo</button> <a asp-action="Users" class="btn btn-outline-secondary">Hủy</a></div>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
