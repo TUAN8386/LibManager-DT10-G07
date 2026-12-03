@@ -1,0 +1,43 @@
+@*
+    Người thực hiện: Nguyễn Mạnh Tùng – MSSV 2410900086
+    Công việc: FR-6.4 – độc giả tự đăng ký tài khoản trực tuyến (tuần 6, nhánh feature/tung-dang-ky)
+    Đề tài DT10 LibManager – Nhóm 07 – K24CNT1
+*@
+@model RegisterVm
+@{ ViewData["Title"] = "Đăng ký tài khoản"; }
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-7">
+        <div class="card shadow-sm"><div class="card-body p-4">
+            <h1 class="h4 fw-bold">Đăng ký tài khoản độc giả</h1>
+            <p class="text-muted small">Sau khi đăng ký, bạn được cấp mã thẻ ngay và có thể tra cứu sách. Để mượn hoặc đặt giữ sách, hãy mang CCCD hoặc thẻ sinh viên/cán bộ đến quầy thủ thư để xác minh.</p>
+            <form asp-action="Register" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+                <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" autocomplete="name" /><span asp-validation-for="FullName" class="text-danger small"></span></div>
+                <div class="row g-2">
+                    <div class="col-sm-7 mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+                    <div class="col-sm-5 mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" autocomplete="tel" /><span asp-validation-for="Phone" class="text-danger small"></span></div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ReaderTypeId" class="form-label"></label>
+                    <select asp-for="ReaderTypeId" asp-items="Model.ReaderTypes" class="form-select"><option value="0">— Chọn loại độc giả —</option></select>
+                    <span asp-validation-for="ReaderTypeId" class="text-danger small"></span>
+                </div>
+                <div class="row g-2">
+                    <div class="col-sm-6 mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" autocomplete="new-password" /><span asp-validation-for="Password" class="text-danger small"></span></div>
+                    <div class="col-sm-6 mb-3"><label asp-for="ConfirmPassword" class="form-label"></label><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" /><span asp-validation-for="ConfirmPassword" class="text-danger small"></span></div>
+                </div>
+                <p class="small text-muted">Mật khẩu từ 6 ký tự, có ít nhất một chữ hoa, một chữ thường và một chữ số.</p>
+                <div class="form-check mb-3">
+                    <input asp-for="AcceptRules" class="form-check-input" />
+                    <label asp-for="AcceptRules" class="form-check-label"></label>
+                    <div><span asp-validation-for="AcceptRules" class="text-danger small"></span></div>
+                </div>
+                <button class="btn btn-primary w-100"><i class="bi bi-person-plus"></i> Đăng ký</button>
+            </form>
+            <hr />
+            <p class="small mb-1">Đã có tài khoản? <a asp-action="Login">Đăng nhập</a></p>
+            <p class="small mb-0">Đã có thẻ thư viện do thủ thư cấp? <a asp-action="Activate">Kích hoạt bằng mã thẻ</a></p>
+        </div></div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
